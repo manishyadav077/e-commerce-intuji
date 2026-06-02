@@ -3,17 +3,15 @@ import CategoriesList from "../components/CategoryList";
 import Product from "./Product";
 import { useParams, useSearchParams } from "react-router-dom";
 
-
-
 const Home = () => {
-    const [selectedCategory, setSelectedCategory] = useState("")
-    const {slug} = useParams()
-    console.log(slug)
+  const [selectedCategory, setSelectedCategory] = useState("");
+
+  // const { slug } = useParams();
 
   return (
     <div>
-      <CategoriesList selectedCategory={setSelectedCategory}/>
-      <Product selectedCategory={selectedCategory}/>
+      <CategoriesList setSelectedCategory={setSelectedCategory} />
+      <Product selectedCategory={selectedCategory} />
     </div>
   );
 };

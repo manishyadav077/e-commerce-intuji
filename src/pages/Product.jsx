@@ -9,8 +9,14 @@ import { useDebounce } from "../hooks/useDebounce";
 
 const PAGE_SIZE = 40;
 
-const Product = () => {
+const Product = ({ selectedCategory }) => {
   const { loading, error, products, setProducts } = useFetchProduct(500);
+
+  // console.log("selected product", selectedCategory)
+
+  const filteredProducts = selectedCategory
+    ? products.filter((product) => product.category === selectedCategory)
+    : products;
 
   const { searchQuery } = useOutletContext();
   const debouncedSearch = useDebounce(searchQuery, 500);
@@ -28,14 +34,14 @@ const Product = () => {
   }, [debouncedSearch]);
 
   const [currentPage, setCurrentPage] = useState(
-    () => localStorage.getItem("currentPage") || 0
+    () => localStorage.getItem("currentPage") || 0,
   );
 
   useEffect(() => {
     localStorage.setItem("currentPage", currentPage);
   }, [currentPage]);
 
-  const totalProduct = products.length;
+  const totalProduct = filteredProducts.length;
   const noOfPages = Math.ceil(totalProduct / PAGE_SIZE);
   const start = currentPage * PAGE_SIZE;
   const end = start + PAGE_SIZE;
@@ -59,7 +65,7 @@ const Product = () => {
   gap-4
   grid-cols-[repeat(auto-fill,minmax(250px,1fr))] mx-5 cursor-pointer"
       >
-        {products.slice(start, end).map((product, index) => (
+        {filteredProducts.slice(start, end).map((product, index) => (
           <ProductCard key={index} product={product} />
         ))}
       </div>

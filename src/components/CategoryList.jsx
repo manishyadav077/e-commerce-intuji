@@ -13,6 +13,8 @@ const CategoriesList = ({ setSelectedCategory }) => {
     load();
   }, []);
 
+  
+
   if (!categories.length) return null;
 
   return (
@@ -21,7 +23,7 @@ const CategoriesList = ({ setSelectedCategory }) => {
       {categories.slice(0, 5).map((c) => (
         <Link
           key={c.slug}
-          onClick={() => onClick(setSelectedCategory(c.slug))}
+          onClick={() => (setSelectedCategory(c.slug))}
           className="px-3 cursor-pointer py-2 rounded-md border text-sm whitespace-nowrap hover:shadow"
         >
           {c.name}
